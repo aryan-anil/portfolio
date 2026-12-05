@@ -62,7 +62,8 @@ async function advance(action) {
     setStatus(`Action: ${action} · next frame ready`);
   } catch (error) {
     console.error(error);
-    setStatus("The model could not advance. Try again or open the full Space.");
+    const detail = error instanceof Error ? error.message : String(error);
+    setStatus(`Could not advance: ${detail}`);
   } finally {
     loading.classList.add("hidden");
     setBusy(false);
