@@ -38,6 +38,28 @@ function flashPressed(button) {
   window.setTimeout(() => button.classList.remove("is-pressed"), 120);
 }
 
+function formatHfError(error) {
+  if (!error) return "Unknown error";
+  if (error instanceof Error) return error.message || String(error);
+  if (typeof error === "object") {
+    return error.message || error.title || error.detail || JSON.stringify(error);
+  }
+  return String(error);
+}
+
+function throwToConsole(context, error) {
+  const detail = formatHfError(error);
+  console.error(`[HF Space] ${context}:`, detail, error);
+  const err = error instanceof Error ? error : new Error(`[HF Space] ${context}: ${detail}`);
+  if (!(error instanceof Error)) {
+    err.cause = error;
+  }
+  queueMicrotask(() => {
+    throw err;
+  });
+  return detail;
+}
+
 async function loadInitialFrame() {
   frameImage.src = INITIAL_FRAME;
   await frameImage.decode();
@@ -49,6 +71,10 @@ async function connect() {
   setStatus("CONNECTING...");
   client = await Client.connect(SPACE, {
     status_callback: (event) => {
+      console.info("[HF Space status]", event);
+      if (event?.stage === "error") {
+        throwToConsole("Space status error", event);
+      }
       if (event?.status) setStatus(`WAKING CONSOLE (${event.status.toUpperCase()})...`);
     },
   });
@@ -57,12 +83,18 @@ async function connect() {
 }
 
 async function advance(action) {
-  if (busy || !client) return;
+  if (busy) return;
+  if (!client) {
+    console.warn("[HF Space] Client not ready yet; ignoring action:", action);
+    return;
+  }
   setBusy(true, "THINKING...");
   setStatus("THINKING...");
 
   try {
+    console.debug("[HF Space] predict /next_frame", { action, currentFrame });
     const result = await client.predict("/next_frame", [handle_file(currentFrame), action]);
+    console.debug("[HF Space] result", result);
     const nextFrame = outputUrl(result.data?.[0]);
     if (!nextFrame) throw new Error("No frame returned.");
     currentFrame = nextFrame;
@@ -70,8 +102,8 @@ async function advance(action) {
     await frameImage.decode();
     setStatus("READY");
   } catch (error) {
-    console.error(error);
-    setStatus("CONNECTION ERROR — TRY AGAIN");
+    const detail = throwToConsole(`predict(/next_frame, ${action})`, error);
+    setStatus(`CONNECTION ERROR: ${detail}`);
   } finally {
     setBusy(false);
   }
@@ -117,7 +149,7 @@ window.addEventListener("keydown", (event) => {
 
 await loadInitialFrame();
 connect().catch((error) => {
-  console.error(error);
+  const detail = throwToConsole("connect", error);
   batteryLed.classList.remove("is-loading");
-  setStatus("OFFLINE — RELOAD TO RETRY");
+  setStatus(`OFFLINE: ${detail}`);
 });
