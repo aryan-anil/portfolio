@@ -6,6 +6,7 @@ const INITIAL_FRAME = "https://huggingface.co/spaces/aaryann/smol-world-model/re
 const frameImage = document.querySelector("#game-frame");
 const loading = document.querySelector("#loading");
 const status = document.querySelector("#status");
+const batteryLed = document.querySelector("#battery-led");
 const resetButton = document.querySelector("#reset");
 const controls = [...document.querySelectorAll("[data-action]")];
 
@@ -17,10 +18,12 @@ function setStatus(message) {
   status.textContent = message;
 }
 
-function setBusy(value) {
+function setBusy(value, label = "THINKING...") {
   busy = value;
   controls.forEach((button) => { button.disabled = value; });
   resetButton.disabled = value;
+  batteryLed.classList.toggle("is-loading", value);
+  loading.textContent = label;
   loading.classList.toggle("hidden", !value && Boolean(frameImage.src));
 }
 
@@ -29,67 +32,91 @@ function outputUrl(value) {
   return value?.url || value?.path || null;
 }
 
+function flashPressed(button) {
+  if (!button) return;
+  button.classList.add("is-pressed");
+  window.setTimeout(() => button.classList.remove("is-pressed"), 120);
+}
+
 async function loadInitialFrame() {
   frameImage.src = INITIAL_FRAME;
   await frameImage.decode();
   loading.classList.add("hidden");
-  setStatus("Ready · press a control");
 }
 
 async function connect() {
-  setStatus("Connecting to Hugging Face…");
+  batteryLed.classList.add("is-loading");
+  setStatus("CONNECTING...");
   client = await Client.connect(SPACE, {
     status_callback: (event) => {
-      if (event?.status) setStatus(`Model ${event.status.toLowerCase()}…`);
+      if (event?.status) setStatus(`WAKING CONSOLE (${event.status.toUpperCase()})...`);
     },
   });
-  setStatus("Ready · press a control");
+  batteryLed.classList.remove("is-loading");
+  setStatus("READY");
 }
 
 async function advance(action) {
   if (busy || !client) return;
-  setBusy(true);
-  setStatus(`${action === "NOOP" ? "Waiting" : `Moving ${action.toLowerCase()}`}…`);
-  loading.classList.remove("hidden");
+  setBusy(true, "THINKING...");
+  setStatus("THINKING...");
 
   try {
     const result = await client.predict("/next_frame", [handle_file(currentFrame), action]);
     const nextFrame = outputUrl(result.data?.[0]);
-    if (!nextFrame) throw new Error("The Space returned no frame.");
+    if (!nextFrame) throw new Error("No frame returned.");
     currentFrame = nextFrame;
     frameImage.src = nextFrame;
     await frameImage.decode();
-    setStatus(`Action: ${action} · next frame ready`);
+    setStatus("READY");
   } catch (error) {
     console.error(error);
-    const detail = error instanceof Error ? error.message : String(error);
-    setStatus(`Could not advance: ${detail}`);
+    setStatus("CONNECTION ERROR — TRY AGAIN");
   } finally {
-    loading.classList.add("hidden");
     setBusy(false);
   }
 }
 
 async function reset() {
+  if (busy) return;
   currentFrame = INITIAL_FRAME;
   frameImage.src = INITIAL_FRAME;
   await frameImage.decode();
-  setStatus("Reset · press a control");
+  setStatus("READY");
 }
 
 controls.forEach((button) => button.addEventListener("click", () => advance(button.dataset.action)));
 resetButton.addEventListener("click", reset);
+
 window.addEventListener("keydown", (event) => {
   if (event.target.matches("input, textarea, select")) return;
-  const keys = { ArrowUp: "UP", w: "UP", ArrowDown: "DOWN", s: "DOWN", ArrowLeft: "LEFT", a: "LEFT", ArrowRight: "RIGHT", d: "RIGHT", " ": "NOOP" };
-  const action = keys[event.key] || keys[event.key.toLowerCase()];
-  if (!action) return;
+  const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+  const keyMap = {
+    ArrowUp: { action: "UP", selector: "#gb-up" },
+    w: { action: "UP", selector: "#gb-up" },
+    ArrowDown: { action: "DOWN", selector: "#gb-down" },
+    s: { action: "DOWN", selector: "#gb-down" },
+    ArrowLeft: { action: "LEFT", selector: "#gb-left" },
+    a: { action: "LEFT", selector: "#gb-left" },
+    ArrowRight: { action: "RIGHT", selector: "#gb-right" },
+    d: { action: "RIGHT", selector: "#gb-right" },
+    " ": { action: "NOOP", selector: "#gb-btn-a" },
+    r: { action: "RESET", selector: "#reset" },
+  };
+  const binding = keyMap[key];
+  if (!binding) return;
   event.preventDefault();
-  advance(action);
+  flashPressed(document.querySelector(binding.selector));
+  if (binding.action === "RESET") {
+    reset();
+  } else {
+    advance(binding.action);
+  }
 });
 
 await loadInitialFrame();
 connect().catch((error) => {
   console.error(error);
-  setStatus("Could not connect to the Space. Open the full demo to check it.");
+  batteryLed.classList.remove("is-loading");
+  setStatus("OFFLINE — RELOAD TO RETRY");
 });

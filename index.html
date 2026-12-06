@@ -3,128 +3,105 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Aryan Anil — software engineer building machine learning systems and interactive world models." />
-    <meta name="theme-color" content="#101827" />
-    <title>Aryan Anil · Software Engineer</title>
+    <meta name="description" content="I am Aryan Anil. Play this game that I just built." />
+    <meta name="theme-color" content="#0c0f1a" />
+    <title>Aryan Anil · Smol World Boy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href="#top">AA</a>
-      <nav aria-label="Primary navigation">
-        <a href="#about">About</a>
-        <a href="#work">Work</a>
-        <a href="#world-model">World model</a>
-      </nav>
-    </header>
+    <div class="crt-scanlines" aria-hidden="true"></div>
 
-    <main id="top">
-      <section class="hero section-shell">
-        <p class="eyebrow">Software engineer · Machine learning · Data systems</p>
-        <h1>Building useful intelligence<br /><span>one frame at a time.</span></h1>
-        <p class="hero-copy">
-          I’m Aryan Anil, a software engineer interested in generative AI,
-          computer vision, and the infrastructure that turns experiments into
-          usable products.
-        </p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#world-model">Play the world model</a>
-          <a class="button button-quiet" href="https://huggingface.co/aaryann" target="_blank" rel="noreferrer">Hugging Face ↗</a>
+    <main class="arcade-stage">
+      <header class="retro-hero">
+        <p class="retro-badge">PLAYER 1 READY</p>
+        <h1>I am Aryan Anil</h1>
+        <p class="retro-sub">Play this game that I just built</p>
+      </header>
+
+      <section class="gb-shell" aria-label="Handheld game console">
+        <div class="gb-top-seam">
+          <span class="gb-power-pill">◀ OFF·ON ▶</span>
         </div>
-      </section>
 
-      <section id="about" class="section-shell split-section">
-        <div>
-          <p class="eyebrow">01 / About</p>
-          <h2>Curious about the layer between models and reality.</h2>
-        </div>
-        <p class="section-copy">
-          My work spans generative world models, OCR and retrieval-augmented
-          generation, vision transformers, and analytics pipelines. I like
-          projects where the model is only the beginning: the interface,
-          feedback loop, and operating system matter too.
-        </p>
-      </section>
+        <div class="gb-bezel">
+          <div class="gb-bezel-stripes">
+            <span class="gb-stripe-lines"></span>
+            <span class="gb-dot-matrix-label">DOT MATRIX WITH STEREO SOUND</span>
+            <span class="gb-stripe-lines short"></span>
+          </div>
 
-      <section id="work" class="section-shell">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">02 / Selected work</p>
-            <h2>Research-minded, product-shaped.</h2>
+          <div class="gb-screen-row">
+            <div class="gb-battery-box">
+              <span id="battery-led" class="gb-led is-loading" aria-hidden="true"></span>
+              <span class="gb-battery-text">BATTERY</span>
+            </div>
+
+            <div class="gb-screen-wrap">
+              <div class="gb-screen" aria-live="polite">
+                <img id="game-frame" alt="Pac-Man game screen" />
+                <div id="loading" class="loading-overlay">LOADING...</div>
+              </div>
+            </div>
+
+            <div class="gb-bezel-spacer" aria-hidden="true"></div>
           </div>
         </div>
-        <div class="project-grid">
-          <article class="project-card featured-card">
-            <p class="card-kicker">Featured project</p>
-            <h3>Smol World Model</h3>
-            <p>
-              A VQ-VAE visual tokenizer and cross-attention Transformer that
-              predicts the next Pac-Man frame from visual context and player
-              controls.
-            </p>
-            <a href="#world-model">Try the live demo →</a>
-          </article>
-          <article class="project-card">
-            <p class="card-kicker">Generative AI</p>
-            <h3>Document intelligence</h3>
-            <p>
-              OCR pipelines, vector search, and RAG workflows designed to turn
-              messy documents into useful answers.
-            </p>
-          </article>
-          <article class="project-card">
-            <p class="card-kicker">Data engineering</p>
-            <h3>Reliable reporting</h3>
-            <p>
-              Analytics-ready data products built with layered transformations,
-              orchestration, and containerized infrastructure.
-            </p>
-          </article>
-        </div>
-      </section>
 
-      <section id="world-model" class="section-shell demo-section">
-        <div class="section-heading demo-heading">
-          <div>
-            <p class="eyebrow">03 / Interactive demo</p>
-            <h2>Let the model imagine the next move.</h2>
-          </div>
-          <p class="section-copy compact-copy">
-            Each control sends the current frame to the Hugging Face Space and
-            displays the generated next frame here.
-          </p>
+        <div class="gb-wordmark" aria-hidden="true">
+          <span class="gb-brand-small">SMOL</span>
+          <span class="gb-brand-main">WORLD BOY</span>
+          <span class="gb-brand-tm">™</span>
         </div>
 
-        <div class="game-layout">
-          <div class="game-screen-wrap">
-            <div class="screen-label"><span class="status-dot"></span><span id="status">Connecting to model…</span></div>
-            <div class="game-screen" aria-live="polite">
-              <img id="game-frame" alt="Generated Pac-Man game frame" />
-              <div id="loading" class="loading-overlay">Loading initial frame…</div>
+        <div class="gb-controls-row">
+          <div class="gb-dpad-zone">
+            <div class="gb-dpad-grid" role="group" aria-label="Directional pad">
+              <button id="gb-up" data-action="UP" class="gb-dpad-btn up" aria-label="Move up" title="Up (W / ArrowUp)">▲</button>
+              <button id="gb-left" data-action="LEFT" class="gb-dpad-btn left" aria-label="Move left" title="Left (A / ArrowLeft)">◀</button>
+              <div class="gb-dpad-hub" aria-hidden="true"><div class="gb-dpad-dimple"></div></div>
+              <button id="gb-right" data-action="RIGHT" class="gb-dpad-btn right" aria-label="Move right" title="Right (D / ArrowRight)">▶</button>
+              <button id="gb-down" data-action="DOWN" class="gb-dpad-btn down" aria-label="Move down" title="Down (S / ArrowDown)">▼</button>
             </div>
           </div>
 
-          <div class="controls-panel">
-            <p class="controls-label">Controls</p>
-            <div class="d-pad" aria-label="Game controls">
-              <button data-action="UP" class="control up" aria-label="Move up">↑</button>
-              <button data-action="LEFT" class="control left" aria-label="Move left">←</button>
-              <button data-action="NOOP" class="control noop" aria-label="Wait">·</button>
-              <button data-action="RIGHT" class="control right" aria-label="Move right">→</button>
-              <button data-action="DOWN" class="control down" aria-label="Move down">↓</button>
+          <div class="gb-ab-zone">
+            <div class="gb-ab-pill">
+              <button id="gb-btn-b" data-action="NOOP" class="gb-round-btn btn-b" aria-label="B button: wait one step" title="B — Wait 1 frame">B</button>
+              <button id="gb-btn-a" data-action="NOOP" class="gb-round-btn btn-a" aria-label="A button: wait one step" title="A — Wait 1 frame (Space)">A</button>
             </div>
-            <button id="reset" class="reset-button">Reset simulation</button>
-            <p class="hint">Keyboard: arrow keys or WASD</p>
-            <a class="space-link" href="https://huggingface.co/spaces/aaryann/smol-world-model" target="_blank" rel="noreferrer">Open the full Hugging Face Space ↗</a>
+          </div>
+        </div>
+
+        <div class="gb-bottom-row">
+          <div class="gb-bottom-spacer" aria-hidden="true"></div>
+          <div class="gb-system-row">
+            <button id="gb-btn-select" data-action="NOOP" class="gb-pill-btn btn-select" aria-label="Select: wait one step" title="SELECT — Wait 1 frame">SELECT</button>
+            <button id="reset" class="gb-pill-btn btn-start" aria-label="Start: reset game" title="START — Reset game (R)">START</button>
+          </div>
+          <div class="gb-speaker" aria-hidden="true">
+            <div class="gb-speaker-grille">
+              <span class="gb-speaker-slot"></span>
+              <span class="gb-speaker-slot"></span>
+              <span class="gb-speaker-slot"></span>
+              <span class="gb-speaker-slot"></span>
+              <span class="gb-speaker-slot"></span>
+              <span class="gb-speaker-slot"></span>
+            </div>
           </div>
         </div>
       </section>
+
+      <div class="retro-meta">
+        <p id="status" class="retro-status">CONNECTING...</p>
+        <p class="retro-legend">D-PAD / WASD: MOVE · A / SPACE: WAIT · START / R: RESET</p>
+      </div>
     </main>
-
-    <footer class="site-footer section-shell">
-      <span>© 2026 Aryan Anil</span>
-      <a href="#top">Back to top ↑</a>
-    </footer>
 
     <script type="module" src="./app.js"></script>
   </body>
