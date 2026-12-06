@@ -82,7 +82,7 @@ async function reset() {
   currentFrame = INITIAL_FRAME;
   frameImage.src = INITIAL_FRAME;
   await frameImage.decode();
-  setStatus("READY");
+  setStatus(client ? "READY" : "RESET · CONNECTING...");
 }
 
 controls.forEach((button) => button.addEventListener("click", () => advance(button.dataset.action)));
@@ -102,6 +102,7 @@ window.addEventListener("keydown", (event) => {
     d: { action: "RIGHT", selector: "#gb-right" },
     " ": { action: "NOOP", selector: "#gb-btn-a" },
     r: { action: "RESET", selector: "#reset" },
+    Enter: { action: "RESET", selector: "#reset" },
   };
   const binding = keyMap[key];
   if (!binding) return;
