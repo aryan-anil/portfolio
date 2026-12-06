@@ -580,6 +580,30 @@ button:disabled {
   color: var(--retro-mint);
 }
 
+.retro-status.is-error {
+  color: #ff8a9b;
+}
+
+.retro-error-link {
+  margin: 0 0 8px;
+  font-size: 0.72rem;
+  color: var(--retro-gold);
+  word-break: break-word;
+}
+
+.retro-error-link.hidden {
+  display: none;
+}
+
+.retro-error-link a {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.retro-error-link a:hover {
+  color: var(--retro-mint);
+}
+
 .retro-legend {
   margin: 0;
   color: var(--muted);

@@ -6,6 +6,7 @@ const INITIAL_FRAME = "https://huggingface.co/spaces/aaryann/smol-world-model/re
 const frameImage = document.querySelector("#game-frame");
 const loading = document.querySelector("#loading");
 const status = document.querySelector("#status");
+const errorLink = document.querySelector("#error-link");
 const batteryLed = document.querySelector("#battery-led");
 const resetButton = document.querySelector("#reset");
 const controls = [...document.querySelectorAll("[data-action]")];
@@ -14,8 +15,10 @@ let client;
 let currentFrame = INITIAL_FRAME;
 let busy = false;
 
-function setStatus(message) {
+function setStatus(message, isError = false) {
   status.textContent = message;
+  status.classList.toggle("is-error", isError);
+  errorLink.classList.toggle("hidden", !isError);
 }
 
 function setBusy(value, label = "THINKING...") {
@@ -73,7 +76,9 @@ async function connect() {
     status_callback: (event) => {
       console.info("[HF Space status]", event);
       if (event?.stage === "error") {
-        throwToConsole("Space status error", event);
+        const detail = throwToConsole("Space status error", event);
+        setStatus(`CONNECTION ERROR: ${detail}`, true);
+        return;
       }
       if (event?.status) setStatus(`WAKING CONSOLE (${event.status.toUpperCase()})...`);
     },
@@ -103,7 +108,7 @@ async function advance(action) {
     setStatus("READY");
   } catch (error) {
     const detail = throwToConsole(`predict(/next_frame, ${action})`, error);
-    setStatus(`CONNECTION ERROR: ${detail}`);
+    setStatus(`CONNECTION ERROR: ${detail}`, true);
   } finally {
     setBusy(false);
   }
@@ -151,5 +156,5 @@ await loadInitialFrame();
 connect().catch((error) => {
   const detail = throwToConsole("connect", error);
   batteryLed.classList.remove("is-loading");
-  setStatus(`OFFLINE: ${detail}`);
+  setStatus(`OFFLINE: ${detail}`, true);
 });
