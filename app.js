@@ -5,8 +5,8 @@ const INITIAL_FRAME = "https://huggingface.co/spaces/aaryann/smol-world-model/re
 
 const frameImage = document.querySelector("#game-frame");
 const loading = document.querySelector("#loading");
+const screenError = document.querySelector("#screen-error");
 const status = document.querySelector("#status");
-const errorLink = document.querySelector("#error-link");
 const batteryLed = document.querySelector("#battery-led");
 const resetButton = document.querySelector("#reset");
 const controls = [...document.querySelectorAll("[data-action]")];
@@ -18,7 +18,7 @@ let busy = false;
 function setStatus(message, isError = false) {
   status.textContent = message;
   status.classList.toggle("is-error", isError);
-  errorLink.classList.toggle("hidden", !isError);
+  screenError.classList.toggle("hidden", !isError);
 }
 
 function setBusy(value, label = "THINKING...") {

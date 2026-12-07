@@ -306,6 +306,54 @@ body {
   display: none;
 }
 
+.screen-error {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  background: rgba(13, 18, 10, 0.9);
+  text-align: center;
+}
+
+.screen-error.hidden {
+  display: none;
+}
+
+.screen-error-x {
+  width: 58px;
+  height: 58px;
+  stroke: #ff3b4e;
+  stroke-width: 8;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 10px rgba(255, 59, 78, 0.65));
+}
+
+.screen-error-title {
+  margin: 0;
+  color: #ff6b7a;
+  font-family: "Press Start 2P", "Space Mono", monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+}
+
+.screen-error-link {
+  color: var(--retro-gold);
+  font-family: "Space Mono", monospace;
+  font-size: 0.68rem;
+  line-height: 1.35;
+  word-break: break-all;
+  text-decoration: underline;
+}
+
+.screen-error-link:hover {
+  color: var(--retro-mint);
+}
+
 /* Wordmark */
 .gb-wordmark {
   display: flex;
@@ -582,26 +630,6 @@ button:disabled {
 
 .retro-status.is-error {
   color: #ff8a9b;
-}
-
-.retro-error-link {
-  margin: 0 0 8px;
-  font-size: 0.72rem;
-  color: var(--retro-gold);
-  word-break: break-word;
-}
-
-.retro-error-link.hidden {
-  display: none;
-}
-
-.retro-error-link a {
-  color: var(--ink);
-  text-decoration: underline;
-}
-
-.retro-error-link a:hover {
-  color: var(--retro-mint);
 }
 
 .retro-legend {
