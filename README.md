@@ -1,2 +1,2 @@
 # GitHub Pages site
- Porfolio page
+ Portfolio page
